@@ -46,12 +46,31 @@ Sem novos assets por região; funciona em qualquer faixa de %G.
 
 ## Calibração do regions.json (issue #6)
 
-Calibrado em 2026-12-08 pela silhueta (canal alfa) das 96 imagens: as linhas
-de largura em cada altura dão o ombro, a cintura (mais estreita), o quadril (mais
-largo), o gancho e o braço separado do tronco. Uma coordenada por gênero × vista
-vale para as 8 faixas, então os círculos ficam no ponto médio entre `lt10` e
-`gte40`. `back` usa as coords de `front` (mesmo enquadramento, corpo simétrico),
-`neutral` usa as de `male` e `side-right` é o espelho de `side-left`.
+Recalibrado em 2026-12-08 pela silhueta (canal alfa) das 96 imagens **e por
+conferência visual** das folhas do `make preview-regions`. Uma coordenada por
+gênero × vista vale para as 8 faixas, então os círculos ficam no ponto médio
+entre `lt10` e `gte40`.
+
+Critério por região (o alfa sozinho não basta: ele não enxerga cotovelo, joelho
+nem o braço sobre o tronco no perfil):
+
+| Região | Onde o círculo fica |
+|---|---|
+| `chest` | peitoral / mama (de costas: mesma altura, projeção) |
+| `waist` | ponto mais estreito do tronco, acima do umbigo |
+| `abdomen` | umbigo / ápice da barriga no perfil |
+| `hip` | pelve na frente; **glúteo** de costas e de perfil |
+| `thigh` | **meio da coxa**, entre o gancho e o joelho (não o joelho) |
+| `arm` | **braço superior**, entre ombro e cotovelo (não o cotovelo) |
+| `back` | costas altas (escápulas) |
+
+**Cada vista tem coordenadas próprias.** As imagens atuais não têm a mesma
+escala vertical entre as vistas, apesar da regra 4 do `AGENTS.md`: o quadril
+fica em y≈0,62 de frente, ≈0,57 de costas e ≈0,52 de perfil (as mãos terminam
+em ≈0,67, ≈0,58 e ≈0,64). Por isso `back` **não** reaproveita `front`. `neutral`
+tem coords próprias (silhueta mais larga, pés visíveis) e `side-right` é o
+espelho de `side-left` (`cx → 1 − cx`). Se as imagens forem regeradas com
+enquadramento de fato idêntico, refaça esta calibração.
 
 Para conferir ou reajustar: `make preview-regions` desenha os círculos sobre as
 imagens e grava uma folha por gênero × vista em `.reports/regions/`. O teste
