@@ -46,7 +46,7 @@ futuramente `sition-web`, games).
 |---|---|
 | Qualquer coisa | `docs/DESIGN.md` |
 | lookup / buckets / vistas | `src/resolve.ts` + `src/buckets.ts` + `docs/DESIGN.md` |
-| heatmap / coords | `assets/regions.json` + issue #6 |
+| heatmap / coords | `assets/regions.json` + `make preview-regions` |
 | as imagens | `ASSETS_REQUEST.md` |
 
 ---

@@ -46,11 +46,16 @@ Sem novos assets por região; funciona em qualquer faixa de %G.
 
 ## Calibração do regions.json (issue #6)
 
-`assets/regions.json` está com **coordenadas placeholder**. A calibração real
-depende das 96 imagens finais (enquadramento fixo é pré-requisito). Quando
-chegarem: ajustar `cx/cy/radius` de cada região por gênero à mão, conferindo o
-alinhamento do heatmap sobre a imagem. O teste `src/regions.spec.ts` só valida
-o shape — não trava a calibração.
+Calibrado em 2026-12-08 pela silhueta (canal alfa) das 96 imagens: as linhas
+de largura em cada altura dão o ombro, a cintura (mais estreita), o quadril (mais
+largo), o gancho e o braço separado do tronco. Uma coordenada por gênero × vista
+vale para as 8 faixas, então os círculos ficam no ponto médio entre `lt10` e
+`gte40`. `back` usa as coords de `front` (mesmo enquadramento, corpo simétrico),
+`neutral` usa as de `male` e `side-right` é o espelho de `side-left`.
+
+Para conferir ou reajustar: `make preview-regions` desenha os círculos sobre as
+imagens e grava uma folha por gênero × vista em `.reports/regions/`. O teste
+`src/regions.spec.ts` só valida o shape, não os valores.
 
 ## Por que `src/assetUrls.ts` é gerado
 
