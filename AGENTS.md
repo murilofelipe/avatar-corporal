@@ -31,7 +31,7 @@ futuramente `sition-web`, games).
 3. **A imagem é função só de `%G + gênero + vista`.** Circunferências/dobras/peso
    não deformam a silhueta — alimentam só o ranking do heatmap. Não invente um
    segundo eixo sem story.
-4. **Enquadramento das 96 imagens é fixo** (corpo em y 0.04–0.96 nas 4 vistas, mesma altura de ombro/quadril). O
+4. **Enquadramento das 96 imagens é fixo** (pose em T, escala fixa em px por metro, pés em y 0.90 e corpo centrado em x 0.5 nas 4 vistas). O
    `regions.json` depende disso; se as imagens variarem o crop, o heatmap
    desalinha.
 5. **`check-assets` é informativo, nunca gate.** As 96 imagens chegam do dono,
