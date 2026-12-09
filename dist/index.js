@@ -35,119 +35,455 @@ function bucketFor(bodyFatPercent) {
 
 // assets/regions.json
 var regions_default = {
-  _comment: "Coords normalizadas 0-1 (origem topo-esquerda). Calibrado contra as 96 imagens fatiadas de 2026-09-06 (enquadramento fixo: corpo em y 0.04-0.96). front tem ajuste por g\xEAnero; back/side-* usam a mesma coord nos 3 g\xEAneros por ora. Ajuste fino: issue #6. side-left = corpo virado p/ esquerda (barriga aponta p/ x baixo); side-right = espelhado.",
+  _comment: "Coords normalizadas 0-1 (origem topo-esquerda; cx e radius em fra\xE7\xE3o da largura, cy da altura). Recalibrado em 2026-12-09 para as imagens da Tripo (issue #6): pose em T, escala fixa (mesmos px por metro em todos os corpos), p\xE9s em y=0.90 e corpo centrado em x=0.5 nas 4 vistas; por isso as coords s\xE3o iguais para as 8 faixas e para os 3 g\xEAneros. Conferir com scripts/preview-regions.py. arm = bra\xE7o superior (entre ombro e cotovelo, bra\xE7o horizontal); thigh = meio da coxa; hip = gl\xFAteo nas vistas de costas e de perfil. side-left = barriga aponta p/ x baixo; side-right = espelho de side-left (cx -> 1-cx).",
   male: {
     front: {
-      chest: { cx: 0.5, cy: 0.31, radius: 0.15 },
-      abdomen: { cx: 0.5, cy: 0.45, radius: 0.16 },
-      waist: { cx: 0.5, cy: 0.4, radius: 0.13 },
-      hip: { cx: 0.5, cy: 0.51, radius: 0.16 },
-      thigh: { cx: 0.42, cy: 0.63, radius: 0.1 },
-      arm: { cx: 0.27, cy: 0.33, radius: 0.06 },
-      back: { cx: 0.5, cy: 0.33, radius: 0.16 }
+      chest: {
+        cx: 0.5,
+        cy: 0.36,
+        radius: 0.07
+      },
+      abdomen: {
+        cx: 0.5,
+        cy: 0.49,
+        radius: 0.07
+      },
+      waist: {
+        cx: 0.5,
+        cy: 0.45,
+        radius: 0.065
+      },
+      hip: {
+        cx: 0.5,
+        cy: 0.555,
+        radius: 0.09
+      },
+      thigh: {
+        cx: 0.45,
+        cy: 0.665,
+        radius: 0.035
+      },
+      arm: {
+        cx: 0.35,
+        cy: 0.335,
+        radius: 0.03
+      },
+      back: {
+        cx: 0.5,
+        cy: 0.37,
+        radius: 0.08
+      }
     },
     back: {
-      chest: { cx: 0.5, cy: 0.3, radius: 0.15 },
-      abdomen: { cx: 0.5, cy: 0.46, radius: 0.15 },
-      waist: { cx: 0.5, cy: 0.4, radius: 0.13 },
-      hip: { cx: 0.5, cy: 0.52, radius: 0.17 },
-      thigh: { cx: 0.42, cy: 0.63, radius: 0.1 },
-      arm: { cx: 0.27, cy: 0.33, radius: 0.06 },
-      back: { cx: 0.5, cy: 0.32, radius: 0.17 }
+      chest: {
+        cx: 0.5,
+        cy: 0.36,
+        radius: 0.07
+      },
+      abdomen: {
+        cx: 0.5,
+        cy: 0.49,
+        radius: 0.07
+      },
+      waist: {
+        cx: 0.5,
+        cy: 0.45,
+        radius: 0.065
+      },
+      hip: {
+        cx: 0.5,
+        cy: 0.565,
+        radius: 0.09
+      },
+      thigh: {
+        cx: 0.45,
+        cy: 0.665,
+        radius: 0.035
+      },
+      arm: {
+        cx: 0.35,
+        cy: 0.335,
+        radius: 0.03
+      },
+      back: {
+        cx: 0.5,
+        cy: 0.38,
+        radius: 0.08
+      }
     },
     "side-left": {
-      chest: { cx: 0.42, cy: 0.3, radius: 0.11 },
-      abdomen: { cx: 0.4, cy: 0.46, radius: 0.12 },
-      waist: { cx: 0.42, cy: 0.4, radius: 0.1 },
-      hip: { cx: 0.55, cy: 0.53, radius: 0.12 },
-      thigh: { cx: 0.5, cy: 0.63, radius: 0.1 },
-      arm: { cx: 0.5, cy: 0.33, radius: 0.06 },
-      back: { cx: 0.6, cy: 0.34, radius: 0.11 }
+      chest: {
+        cx: 0.46,
+        cy: 0.365,
+        radius: 0.05
+      },
+      abdomen: {
+        cx: 0.44,
+        cy: 0.495,
+        radius: 0.06
+      },
+      waist: {
+        cx: 0.48,
+        cy: 0.45,
+        radius: 0.05
+      },
+      hip: {
+        cx: 0.55,
+        cy: 0.555,
+        radius: 0.05
+      },
+      thigh: {
+        cx: 0.5,
+        cy: 0.665,
+        radius: 0.04
+      },
+      arm: {
+        cx: 0.51,
+        cy: 0.35,
+        radius: 0.03
+      },
+      back: {
+        cx: 0.56,
+        cy: 0.38,
+        radius: 0.05
+      }
     },
     "side-right": {
-      chest: { cx: 0.58, cy: 0.3, radius: 0.11 },
-      abdomen: { cx: 0.6, cy: 0.46, radius: 0.12 },
-      waist: { cx: 0.58, cy: 0.4, radius: 0.1 },
-      hip: { cx: 0.45, cy: 0.53, radius: 0.12 },
-      thigh: { cx: 0.5, cy: 0.63, radius: 0.1 },
-      arm: { cx: 0.5, cy: 0.33, radius: 0.06 },
-      back: { cx: 0.4, cy: 0.34, radius: 0.11 }
+      chest: {
+        cx: 0.54,
+        cy: 0.365,
+        radius: 0.05
+      },
+      abdomen: {
+        cx: 0.56,
+        cy: 0.495,
+        radius: 0.06
+      },
+      waist: {
+        cx: 0.52,
+        cy: 0.45,
+        radius: 0.05
+      },
+      hip: {
+        cx: 0.45,
+        cy: 0.555,
+        radius: 0.05
+      },
+      thigh: {
+        cx: 0.5,
+        cy: 0.665,
+        radius: 0.04
+      },
+      arm: {
+        cx: 0.49,
+        cy: 0.35,
+        radius: 0.03
+      },
+      back: {
+        cx: 0.44,
+        cy: 0.38,
+        radius: 0.05
+      }
     }
   },
   female: {
     front: {
-      chest: { cx: 0.5, cy: 0.31, radius: 0.14 },
-      abdomen: { cx: 0.5, cy: 0.45, radius: 0.15 },
-      waist: { cx: 0.5, cy: 0.39, radius: 0.12 },
-      hip: { cx: 0.5, cy: 0.53, radius: 0.18 },
-      thigh: { cx: 0.41, cy: 0.64, radius: 0.11 },
-      arm: { cx: 0.26, cy: 0.33, radius: 0.06 },
-      back: { cx: 0.5, cy: 0.34, radius: 0.16 }
+      chest: {
+        cx: 0.5,
+        cy: 0.36,
+        radius: 0.07
+      },
+      abdomen: {
+        cx: 0.5,
+        cy: 0.49,
+        radius: 0.07
+      },
+      waist: {
+        cx: 0.5,
+        cy: 0.45,
+        radius: 0.065
+      },
+      hip: {
+        cx: 0.5,
+        cy: 0.555,
+        radius: 0.09
+      },
+      thigh: {
+        cx: 0.45,
+        cy: 0.665,
+        radius: 0.035
+      },
+      arm: {
+        cx: 0.35,
+        cy: 0.335,
+        radius: 0.03
+      },
+      back: {
+        cx: 0.5,
+        cy: 0.37,
+        radius: 0.08
+      }
     },
     back: {
-      chest: { cx: 0.5, cy: 0.3, radius: 0.14 },
-      abdomen: { cx: 0.5, cy: 0.46, radius: 0.14 },
-      waist: { cx: 0.5, cy: 0.39, radius: 0.12 },
-      hip: { cx: 0.5, cy: 0.53, radius: 0.19 },
-      thigh: { cx: 0.41, cy: 0.64, radius: 0.11 },
-      arm: { cx: 0.26, cy: 0.33, radius: 0.06 },
-      back: { cx: 0.5, cy: 0.33, radius: 0.17 }
+      chest: {
+        cx: 0.5,
+        cy: 0.36,
+        radius: 0.07
+      },
+      abdomen: {
+        cx: 0.5,
+        cy: 0.49,
+        radius: 0.07
+      },
+      waist: {
+        cx: 0.5,
+        cy: 0.45,
+        radius: 0.065
+      },
+      hip: {
+        cx: 0.5,
+        cy: 0.565,
+        radius: 0.09
+      },
+      thigh: {
+        cx: 0.45,
+        cy: 0.665,
+        radius: 0.035
+      },
+      arm: {
+        cx: 0.35,
+        cy: 0.335,
+        radius: 0.03
+      },
+      back: {
+        cx: 0.5,
+        cy: 0.38,
+        radius: 0.08
+      }
     },
     "side-left": {
-      chest: { cx: 0.42, cy: 0.31, radius: 0.11 },
-      abdomen: { cx: 0.4, cy: 0.46, radius: 0.12 },
-      waist: { cx: 0.42, cy: 0.4, radius: 0.1 },
-      hip: { cx: 0.56, cy: 0.54, radius: 0.13 },
-      thigh: { cx: 0.5, cy: 0.64, radius: 0.11 },
-      arm: { cx: 0.5, cy: 0.33, radius: 0.06 },
-      back: { cx: 0.6, cy: 0.35, radius: 0.11 }
+      chest: {
+        cx: 0.46,
+        cy: 0.365,
+        radius: 0.05
+      },
+      abdomen: {
+        cx: 0.44,
+        cy: 0.495,
+        radius: 0.06
+      },
+      waist: {
+        cx: 0.48,
+        cy: 0.45,
+        radius: 0.05
+      },
+      hip: {
+        cx: 0.55,
+        cy: 0.555,
+        radius: 0.05
+      },
+      thigh: {
+        cx: 0.5,
+        cy: 0.665,
+        radius: 0.04
+      },
+      arm: {
+        cx: 0.51,
+        cy: 0.35,
+        radius: 0.03
+      },
+      back: {
+        cx: 0.56,
+        cy: 0.38,
+        radius: 0.05
+      }
     },
     "side-right": {
-      chest: { cx: 0.58, cy: 0.31, radius: 0.11 },
-      abdomen: { cx: 0.6, cy: 0.46, radius: 0.12 },
-      waist: { cx: 0.58, cy: 0.4, radius: 0.1 },
-      hip: { cx: 0.44, cy: 0.54, radius: 0.13 },
-      thigh: { cx: 0.5, cy: 0.64, radius: 0.11 },
-      arm: { cx: 0.5, cy: 0.33, radius: 0.06 },
-      back: { cx: 0.4, cy: 0.35, radius: 0.11 }
+      chest: {
+        cx: 0.54,
+        cy: 0.365,
+        radius: 0.05
+      },
+      abdomen: {
+        cx: 0.56,
+        cy: 0.495,
+        radius: 0.06
+      },
+      waist: {
+        cx: 0.52,
+        cy: 0.45,
+        radius: 0.05
+      },
+      hip: {
+        cx: 0.45,
+        cy: 0.555,
+        radius: 0.05
+      },
+      thigh: {
+        cx: 0.5,
+        cy: 0.665,
+        radius: 0.04
+      },
+      arm: {
+        cx: 0.49,
+        cy: 0.35,
+        radius: 0.03
+      },
+      back: {
+        cx: 0.44,
+        cy: 0.38,
+        radius: 0.05
+      }
     }
   },
   neutral: {
     front: {
-      chest: { cx: 0.5, cy: 0.31, radius: 0.15 },
-      abdomen: { cx: 0.5, cy: 0.45, radius: 0.15 },
-      waist: { cx: 0.5, cy: 0.4, radius: 0.13 },
-      hip: { cx: 0.5, cy: 0.52, radius: 0.17 },
-      thigh: { cx: 0.42, cy: 0.63, radius: 0.1 },
-      arm: { cx: 0.27, cy: 0.33, radius: 0.06 },
-      back: { cx: 0.5, cy: 0.33, radius: 0.16 }
+      chest: {
+        cx: 0.5,
+        cy: 0.36,
+        radius: 0.07
+      },
+      abdomen: {
+        cx: 0.5,
+        cy: 0.49,
+        radius: 0.07
+      },
+      waist: {
+        cx: 0.5,
+        cy: 0.45,
+        radius: 0.065
+      },
+      hip: {
+        cx: 0.5,
+        cy: 0.555,
+        radius: 0.09
+      },
+      thigh: {
+        cx: 0.45,
+        cy: 0.665,
+        radius: 0.035
+      },
+      arm: {
+        cx: 0.35,
+        cy: 0.335,
+        radius: 0.03
+      },
+      back: {
+        cx: 0.5,
+        cy: 0.37,
+        radius: 0.08
+      }
     },
     back: {
-      chest: { cx: 0.5, cy: 0.3, radius: 0.15 },
-      abdomen: { cx: 0.5, cy: 0.46, radius: 0.15 },
-      waist: { cx: 0.5, cy: 0.4, radius: 0.13 },
-      hip: { cx: 0.5, cy: 0.52, radius: 0.18 },
-      thigh: { cx: 0.42, cy: 0.63, radius: 0.1 },
-      arm: { cx: 0.27, cy: 0.33, radius: 0.06 },
-      back: { cx: 0.5, cy: 0.32, radius: 0.17 }
+      chest: {
+        cx: 0.5,
+        cy: 0.36,
+        radius: 0.07
+      },
+      abdomen: {
+        cx: 0.5,
+        cy: 0.49,
+        radius: 0.07
+      },
+      waist: {
+        cx: 0.5,
+        cy: 0.45,
+        radius: 0.065
+      },
+      hip: {
+        cx: 0.5,
+        cy: 0.565,
+        radius: 0.09
+      },
+      thigh: {
+        cx: 0.45,
+        cy: 0.665,
+        radius: 0.035
+      },
+      arm: {
+        cx: 0.35,
+        cy: 0.335,
+        radius: 0.03
+      },
+      back: {
+        cx: 0.5,
+        cy: 0.38,
+        radius: 0.08
+      }
     },
     "side-left": {
-      chest: { cx: 0.42, cy: 0.3, radius: 0.11 },
-      abdomen: { cx: 0.4, cy: 0.46, radius: 0.12 },
-      waist: { cx: 0.42, cy: 0.4, radius: 0.1 },
-      hip: { cx: 0.55, cy: 0.53, radius: 0.12 },
-      thigh: { cx: 0.5, cy: 0.63, radius: 0.1 },
-      arm: { cx: 0.5, cy: 0.33, radius: 0.06 },
-      back: { cx: 0.6, cy: 0.34, radius: 0.11 }
+      chest: {
+        cx: 0.46,
+        cy: 0.365,
+        radius: 0.05
+      },
+      abdomen: {
+        cx: 0.44,
+        cy: 0.495,
+        radius: 0.06
+      },
+      waist: {
+        cx: 0.48,
+        cy: 0.45,
+        radius: 0.05
+      },
+      hip: {
+        cx: 0.55,
+        cy: 0.555,
+        radius: 0.05
+      },
+      thigh: {
+        cx: 0.5,
+        cy: 0.665,
+        radius: 0.04
+      },
+      arm: {
+        cx: 0.51,
+        cy: 0.35,
+        radius: 0.03
+      },
+      back: {
+        cx: 0.56,
+        cy: 0.38,
+        radius: 0.05
+      }
     },
     "side-right": {
-      chest: { cx: 0.58, cy: 0.3, radius: 0.11 },
-      abdomen: { cx: 0.6, cy: 0.46, radius: 0.12 },
-      waist: { cx: 0.58, cy: 0.4, radius: 0.1 },
-      hip: { cx: 0.45, cy: 0.53, radius: 0.12 },
-      thigh: { cx: 0.5, cy: 0.63, radius: 0.1 },
-      arm: { cx: 0.5, cy: 0.33, radius: 0.06 },
-      back: { cx: 0.4, cy: 0.34, radius: 0.11 }
+      chest: {
+        cx: 0.54,
+        cy: 0.365,
+        radius: 0.05
+      },
+      abdomen: {
+        cx: 0.56,
+        cy: 0.495,
+        radius: 0.06
+      },
+      waist: {
+        cx: 0.52,
+        cy: 0.45,
+        radius: 0.05
+      },
+      hip: {
+        cx: 0.45,
+        cy: 0.555,
+        radius: 0.05
+      },
+      thigh: {
+        cx: 0.5,
+        cy: 0.665,
+        radius: 0.04
+      },
+      arm: {
+        cx: 0.49,
+        cy: 0.35,
+        radius: 0.03
+      },
+      back: {
+        cx: 0.44,
+        cy: 0.38,
+        radius: 0.05
+      }
     }
   }
 };
