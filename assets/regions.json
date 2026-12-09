@@ -1,5 +1,5 @@
 {
-  "_comment": "Coords normalizadas 0-1 (origem topo-esquerda; cx e radius em fração da largura, cy da altura). Recalibrado em 2026-12-09 para as imagens da Tripo (issue #6): pose em T, escala fixa (mesma altura em px para todos os corpos), pés em y=0.90 e corpo centrado em x=0.5 nas 4 vistas; por isso as coords são iguais para as 8 faixas e para os 3 gêneros. Conferir com scripts/preview-regions.py. arm = braço superior (entre ombro e cotovelo, braço horizontal); thigh = meio da coxa; hip = glúteo nas vistas de costas e de perfil. side-left = barriga aponta p/ x baixo; side-right = espelho de side-left (cx -> 1-cx).",
+  "_comment": "Coords normalizadas 0-1 (origem topo-esquerda; cx e radius em fração da largura, cy da altura). Recalibrado em 2026-12-09 para as imagens da Tripo (issue #6): pose em T, escala fixa (mesmos px por metro em todos os corpos), pés em y=0.90 e corpo centrado em x=0.5 nas 4 vistas; por isso as coords são iguais para as 8 faixas e para os 3 gêneros. Conferir com scripts/preview-regions.py. arm = braço superior (entre ombro e cotovelo, braço horizontal); thigh = meio da coxa; hip = glúteo nas vistas de costas e de perfil. side-left = barriga aponta p/ x baixo; side-right = espelho de side-left (cx -> 1-cx).",
   "male": {
     "front": {
       "chest": {
