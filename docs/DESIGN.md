@@ -64,13 +64,15 @@ nem o braço sobre o tronco no perfil):
 | `arm` | **braço superior**, entre ombro e cotovelo (não o cotovelo) |
 | `back` | costas altas (escápulas) |
 
-**Cada vista tem coordenadas próprias.** As imagens atuais não têm a mesma
-escala vertical entre as vistas, apesar da regra 4 do `AGENTS.md`: o quadril
-fica em y≈0,62 de frente, ≈0,57 de costas e ≈0,52 de perfil (as mãos terminam
-em ≈0,67, ≈0,58 e ≈0,64). Por isso `back` **não** reaproveita `front`. `neutral`
-tem coords próprias (silhueta mais larga, pés visíveis) e `side-right` é o
-espelho de `side-left` (`cx → 1 − cx`). Se as imagens forem regeradas com
-enquadramento de fato idêntico, refaça esta calibração.
+**Coordenadas iguais para todas as faixas e gêneros.** Desde 2026-12-09 as 96
+imagens são renders de modelos 3D gerados na Tripo (pose em T, ver
+`ASSETS_REQUEST.md`) com escala fixa: a mesma quantidade de pixels por metro em
+todos os corpos, pés em y=0,90 e corpo centrado em x=0,5 nas 4 vistas. Por isso
+cada vista tem um único conjunto de coords, repetido nos três gêneros. O topo da
+cabeça varia entre y≈0,18 e ≈0,23 porque os modelos não têm a mesma estatura; o
+quadril fica em y≈0,55 em todos. `side-right` é o espelho de `side-left`
+(`cx → 1 − cx`). Se as imagens forem regeradas com outro enquadramento, refaça
+esta calibração.
 
 Para conferir ou reajustar: `make preview-regions` desenha os círculos sobre as
 imagens e grava uma folha por gênero × vista em `.reports/regions/`. O teste

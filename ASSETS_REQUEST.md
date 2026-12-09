@@ -1,5 +1,14 @@
 # Pedido das imagens base — avatar-corporal
 
+> **Origem atual (2026-12-09): modelos 3D da Tripo, não o gerador 2D.** As 96
+> imagens em `assets/` são renders de 23 modelos gerados no Tripo Studio (H3.1,
+> pose em T, sem textura), com câmera ortográfica, material cinza `#9AA0A6`,
+> escala fixa em px por metro, pés em y=0,90 e corpo centrado em x=0,5.
+> Reaproveitamentos: `female-lt10` = `female-10-15` e `neutral-25-30` =
+> `neutral-20-25`. O `side-left` tem o rosto voltado para x baixo. Pose em T
+> substitui a postura "braços a ~15°" descrita abaixo. O roteiro do gerador 2D
+> fica como referência histórica.
+
 Cole este documento no gerador de imagens (GPT/DALL·E ou equivalente). São
 **96 imagens**: 3 gêneros × 8 faixas de % de gordura × **4 vistas**
 (`front`, `back`, `side-left`, `side-right`).
