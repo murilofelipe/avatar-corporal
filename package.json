@@ -1,6 +1,6 @@
 {
   "name": "avatar-corporal",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Resolução de imagem de composição corporal a partir de % de gordura + região dominante",
   "type": "module",
   "main": "./dist/index.js",
